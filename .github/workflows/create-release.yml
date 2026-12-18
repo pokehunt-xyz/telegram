@@ -1,4 +1,4 @@
-name: Create GitHub Release
+name: Create Release
 
 on:
   push:
@@ -7,13 +7,14 @@ on:
 
 jobs:
   create-release:
+    name: Create Release
     runs-on: ubuntu-latest
     permissions:
       contents: write
 
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     - name: Check for version commit
       id: check-tag
@@ -38,7 +39,7 @@ jobs:
 
     - name: Create release
       if: steps.check-tag.outputs.tag != ''
-      uses: softprops/action-gh-release@v2
+      uses: softprops/action-gh-release@v3
       with:
         body_path: CHANGELOG.md
         tag_name: ${{ steps.check-tag.outputs.tag }}
